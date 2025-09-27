@@ -1,0 +1,448 @@
+/* * {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  background-color: #202124;
+  color: white;
+}
+
+input,
+textarea {
+  padding: 12px;
+  margin: 12px 0;
+  font-family:Arial, Helvetica, sans-serif;
+  background-color: transparent;
+  color: white;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa;
+  font-weight: bold;
+}
+
+.note-app__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border-bottom: 1px solid #aaa;
+}
+
+.note-app__header h1 {
+  margin: 8px 0;
+  flex: 1;
+  color: white;
+}
+
+.note-app__body {
+  max-width: 1000px;
+  margin: 16px auto;
+  padding: 12px;
+}
+
+.note-app__body h2 {
+  font-weight: normal;
+  margin: 16px 0;
+}
+
+.note-input {
+  margin: 0 auto;
+  max-width: 500px;
+  margin-bottom: 48px;
+}
+
+.note-input input,
+.note-input textarea {
+  display: block;
+  width: 100%;
+}
+
+.note-input__title {
+  font-weight: bold;
+}
+
+.note-input__title__char-limit {
+  font-size: 14px;
+  text-align: right;
+  color: #aaa;
+}
+
+.note-input__body {
+  min-height: 175px;
+}
+
+.note-input button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background-color: transparent;
+  font-family: "Inter", sans-serif;
+  color: white;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.notes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(min-content, max-content);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.notes-list__empty-message {
+  text-align: center;
+  color: #aaa;
+}
+
+.note-item {
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-item__content {
+  padding: 12px;
+  flex: 1;
+}
+
+.note-item__title {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.note-item__date {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #aaa;
+}
+
+.note-item__body {
+  font-size: 14px;
+}
+
+.note-item__action {
+  display: flex;
+}
+
+.note-item__action {
+  display: flex;
+}
+
+.note-item__delete-button,
+.note-item__archive-button {
+  background-color: transparent;
+  font-size: 24px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+  background-color: #fff;
+  border: 1px #aaa solid;
+  width: 100%;
+}
+
+.note-item__delete-button {
+  color: #172b4d;
+}
+
+.note-item__archive-button {
+  color: #bcad80;
+}
+
+.note-item__archive-button:hover {
+  background-color: #aaa;
+  color: #c49000;
+}
+
+.note-item__delete-button:hover {
+  background-color: #aaa;
+  color: #b00020;
+}
+.create-btn {
+  transition: 0.3s;
+}
+.create-btn:hover {
+  background-color: #75965d;
+  border-color: #75965d;
+}
+.link {
+  text-decoration: none;
+  color: #bcad80;
+} */
+
+
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f5f5; /* Light background for better contrast */
+  color: #333; /* Darker text color */
+}
+
+input,
+textarea {
+  padding: 12px;
+  margin: 12px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff; /* White input background */
+  color: #333; /* Darker text for inputs */
+  border: 1px solid #a05bc5; /* Purple border */
+  border-radius: 6px; /* Slightly rounded corners */
+  transition: border-color 0.3s; /* Smooth transition on focus */
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa; /* Softer placeholder color */
+  font-weight: bold;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #8e24aa; /* Change border color on focus */
+  outline: none; /* Remove default outline */
+}
+
+.note-app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Space between title and any icons/buttons */
+  padding: 16px; /* Increased padding for a cleaner look */
+  border-bottom: 2px solid #a05bc5; /* Thicker bottom border in purple */
+  background-color: #8e24aa; /* Purple header background */
+  color: white; /* White text for the header */
+}
+
+.note-app__header h1 {
+  margin: 0; /* Removed margin for header */
+}
+
+.note-app__body {
+  max-width: 800px; /* Reduced max-width for a more centered layout */
+  margin: 24px auto;
+  padding: 12px;
+}
+
+.note-app__body h2 {
+  font-weight: normal;
+  margin: 16px 0;
+  color: #8e24aa; /* Purple for section headers */
+}
+
+.note-input {
+  margin: 0 auto;
+  max-width: 600px; /* Wider input area */
+  margin-bottom: 48px;
+}
+
+.note-input input,
+.note-input textarea {
+  display: block;
+  width: 100%;
+}
+
+.note-input__title {
+  font-weight: bold;
+  color: #8e24aa; /* Purple title color */
+}
+
+.note-input__title__char-limit {
+  font-size: 14px;
+  text-align: right;
+  color: #aaa; /* Softer character limit color */
+}
+
+.note-input__body {
+  min-height: 200px; /* Increased minimum height for better usability */
+}
+
+.note-input button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #8e24aa; /* Purple button background */
+  color: white; /* White text color for buttons */
+  border: none; /* No border */
+  border-radius: 6px; /* Rounded button */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Smooth transition for hover */
+}
+
+.note-input button:hover {
+  background-color: #a05bc5; /* Lighter purple on hover */
+}
+
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive grid */
+  gap: 16px; /* Space between cards */
+  margin-bottom: 48px;
+}
+
+.notes-list__empty-message {
+  text-align: center;
+  color: #aaa; /* Softer empty message color */
+}
+
+.note-item {
+  border: 1px solid #a05bc5; /* Purple border for note items */
+  border-radius: 8px; /* Rounded corners */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff; /* White background for note items */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  transition: transform 0.2s, box-shadow 0.2s; /* Smooth transition for hover */
+}
+
+.note-item:hover {
+  transform: translateY(-2px); /* Lift effect on hover */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+.note-item__content {
+  padding: 16px; /* Increased padding for content */
+  flex: 1;
+}
+
+.note-item__title {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-bottom: 4px;
+  font-weight: bold; /* Bold note title */
+  color: #8e24aa; /* Purple title color */
+}
+
+.note-item__date {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #aaa; /* Softer date color */
+}
+
+.note-item__body {
+  font-size: 14px;
+  color: #333; /* Consistent body text color */
+  margin-bottom: 8px; /* Added margin for spacing */
+}
+
+.note-item__action {
+  display: flex;
+}
+
+.note-item__delete-button,
+.note-item__archive-button {
+  background-color: #8e24aa; /* Purple button background for actions */
+  color: white; /* White text color for action buttons */
+  font-size: 24px;
+  padding: 10px;
+  flex: 1; /* Equal spacing for buttons */
+  border: none; /* No border */
+  cursor: pointer;
+  transition: background-color 0.2s; /* Smooth transition for hover */
+}
+
+.note-item__delete-button:hover {
+  background-color: #b00020; /* Red for delete */
+}
+
+.note-item__archive-button:hover {
+  background-color: #a05bc5; /* Lighter purple for archive button */
+}
+
+.link {
+  text-decoration: none;
+  color: #8e24aa; /* Purple link color */
+}
+
+.create-btn {
+  transition: 0.3s;
+}
+
+.create-btn:hover {
+  background-color: #a05bc5; /* Lighter purple for create button */
+  border-color: #a05bc5; /* Match border color on hover */
+}
+
+
+
+@media only screen and (min-width: 500px) {
+  .notes-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media only screen and (min-width: 800px) {
+  .notes-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .note-search input {
+    min-width: 400px;
+  }
+}
+
+@media only screen and (min-width: 800px) {
+  .notes-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+
+
+
+.note-app__footer {
+  background-color: #8e24aa; /* Purple background for the footer */
+  color: white; /* White text for better contrast */
+  padding: 20px;
+  text-align: center;
+  border-top: 2px solid #a05bc5; /* Lighter purple top border for distinction */
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 16px; /* Slightly larger font size for better readability */
+}
+
+.social-links {
+  margin-top: 10px;
+}
+
+.social-links a {
+  color: #ffffff; /* White color for social links */
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #bcad80; /* Soft gold color on hover for social links */
+}
